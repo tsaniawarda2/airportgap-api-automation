@@ -1,0 +1,33 @@
+# Virtual Environment
+env/
+venv/
+.venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# Pytest
+.pytest_cache/
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.auth/
+
+# Allure
+allure-results/
+allure-report/
+
+# Environment Variables
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+node_modules/
