@@ -8,13 +8,9 @@ API Automation Testing project using **Python**, **Playwright**, and **Pytest**.
 
 This project focuses on automating API test scenarios across all available endpoints, covering positive and negative test cases to validate API functionality, response status codes, and response data.
 
----
-
 ## 🌐 Application Under Test (AUT)
 
 🔗 **[Airport Gap](https://airportgap.com/)**
-
----
 
 ## 📌 Project Scope
 Testing covers the following API features:
@@ -36,16 +32,12 @@ Testing covers the following API features:
 - Remove an airport from favorites.
 - Clear all favorite airports.
 
----
-
 ## 🛠 Tech Stack
 - 🎭 Playwright
 - 🐍 Python
 - 🧪 Pytest
 - 📊 Allure
 - 🔑 python-dotenv
-
----
 
 ## 🏗️ Project Structure
 ```text
@@ -72,8 +64,6 @@ airport-gap/
 ├── package-lock.json
 └── README.md
 ```
-
----
 
 ## 🚀 Getting Started
 
@@ -188,8 +178,6 @@ The report provides an overview of:
 - Skipped test cases.
 - Detailed test execution results.
 
----
-
 ## 📷 Allure Report
 The following screenshot shows the test execution results generated using Allure Report.
 
@@ -199,15 +187,11 @@ The following screenshot shows the test execution results generated using Allure
 ### 🧪 Test Suite Details
 <img src="docs/img/Report%202026-11-29%20150409%202.png" width="900" alt="Allure Report Test Suite">
 
----
-
 ## 📝 Notes
 - This project is created for learning and QA Automation portfolio purposes.
 - All available API endpoints in the project have been automated.
 - Test scenarios include both positive and negative testing.
 - Allure Report is used to visualize and analyze test execution results.
-
----
 
 ## 👩‍💻 Author
 Tsania Warda
