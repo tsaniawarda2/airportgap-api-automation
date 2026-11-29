@@ -1,4 +1,4 @@
 pytest_plugins = [
-    "fixtures.browser_fixtures",
-    "fixtures.pages_fixtures",
+    "fixtures.api_fixtures",
+    "fixtures.auth_fixtures",
 ]

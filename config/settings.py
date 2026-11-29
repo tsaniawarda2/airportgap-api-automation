@@ -14,5 +14,3 @@ def get_env(key):
 
 BASE_URL = get_env("BASE_URL")
 ENVIRONMENT = get_env("ENVIRONMENT")
-HEADLESS = get_env("HEADLESS").lower() == "true"
-SLOWMO = int(get_env("SLOWMO"))

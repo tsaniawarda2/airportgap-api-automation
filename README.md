@@ -1,59 +1,64 @@
-# Python UI Automation Testing
-Project ini dibuat untuk mempelajari dan mengimplementasikan UI Automation Testing menggunakan Python, Pytest, dan Playwright.
+# ✈️ Airport Gap API Automation
+![Playwright](https://img.shields.io/badge/Playwright-API_Testing-orange)
+![Python](https://img.shields.io/badge/Python-3.x-blue)
+![Pytest](https://img.shields.io/badge/Pytest-9.x-yellow)
+![Allure](https://img.shields.io/badge/Allure-2.x-red)
 
-Project menggunakan pendekatan Page Object Model (POM) untuk memisahkan test script, locator, dan interaksi dengan halaman. Selain itu, project menerapkan reusable fixtures dan test data management agar test lebih terstruktur, mudah dibaca, dan mudah dikembangkan.
+API Automation Testing project using **Python**, **Playwright**, and **Pytest**.
 
-## Tech Stack
+This project focuses on automating API test scenarios across all available endpoints, covering positive and negative test cases to validate API functionality, response status codes, and response data.
 
-| Technology    | Purpose                   |
-| ------------- | ------------------------- |
-| Python        | Programming language      |
-| Playwright    | Browser automation        |
-| Pytest        | Test framework            |
-| Allure        | Test reporting            |
-| python-dotenv | Environment configuration |
+---
 
-## Setup Guide
+## 🌐 Application Under Test (AUT)
 
-### 1. Create Project
+🔗 **[Airport Gap](https://airportgap.com/)**
 
-Buat folder project baru:
+---
 
-```bash
-mkdir python-playwright
-cd python-playwright
-```
+## 📌 Project Scope
+Testing covers the following API features:
 
-### 2. Create Virtual Environment
+### ✈️ 1. Airports
+- Retrieve the list of airports.
+- Retrieve airport details by ID.
+- Calculate the distance between airports.
 
-Buat virtual environment untuk mengisolasi dependency project.
+### 🔐 2. Authentication
+- Authenticate using valid credentials.
+- Validate authentication with invalid credentials.
 
-```bash
-python -m venv env
-```
+### ⭐ 3. Favorites
+- Add an airport to favorites.
+- Retrieve the list of favorite airports.
+- Retrieve favorite details.
+- Update favorite details.
+- Remove an airport from favorites.
+- Clear all favorite airports.
 
-```cmd
-env\Scripts\activate
-```
+---
 
-Jika berhasil, akan muncul `(env)` pada terminal.
+## 🛠 Tech Stack
+- 🎭 Playwright
+- 🐍 Python
+- 🧪 Pytest
+- 📊 Allure
+- 🔑 python-dotenv
 
-### 3. Create Project Structure
+---
 
-Buat struktur folder dan file berikut:
-
+## 🏗️ Project Structure
 ```text
-python-playwright/
+airport-gap/
 │
+├── clients/
 ├── config/
 ├── constants/
 ├── data/
+├── env/
 ├── fixtures/
-├── pages/
 ├── tests/
 ├── utils/
-│
-├── env/
 │
 ├── node_modules/
 │
@@ -68,12 +73,34 @@ python-playwright/
 └── README.md
 ```
 
-### 4. Setup Dependencies
+---
 
-Buat file `requirements.txt` pada root project.
+## 🚀 Getting Started
 
-Isi dengan dependency berikut:
+### 1. Create Project
+```bash
+mkdir <your-project>
+cd <your-project>
+```
 
+### 2. Create Virtual Environment
+Create a virtual environment to isolate project dependencies.
+```bash
+python -m venv env
+```
+
+Activate the virtual environment:
+```bash
+env\Scripts\activate
+```
+If successful, `(env)` will appear in your terminal.
+
+### 3. Setup Dependencies
+Install all required Python dependencies from `requirements.txt`:
+```bash
+pip install -r requirements.txt
+```
+Required packages (requirements.txt):
 ```text
 pytest
 playwright
@@ -83,164 +110,104 @@ allure-pytest
 python-dotenv
 ```
 
-Install seluruh dependency:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Install Playwright Browsers
-
-Install browser yang digunakan Playwright:
-
+### 4. Install Playwright
+Install Playwright:
 ```bash
 playwright install
 ```
 
-Jika hanya ingin menggunakan Chromium:
-
+Or install Chromium only:
 ```bash
 playwright install chromium
 ```
 
-Verifikasi instalasi:
-
-```bash
-playwright --version
-```
-
-### 6. Create Environment Configuration
-
-Buat file `.env`:
-
+### 5. Configure Environment Variables
+Create a `.env` file in the project root:
 ```env
-BASE_URL=https://nusacodes.com
+BASE_URL=https://airportgap.com/api
 ENVIRONMENT=
-HEADLESS=
-SLOWMO=
-EMAIL=
-PASSWORD=
 ```
+The `.env` file is used to store project environment configurations.
 
-File `.env` digunakan untuk menyimpan konfigurasi environment project.
+### 6. Configure Pytest
+The project uses `pytest.ini` to configure test execution.
 
-### 7. Create Pytest Configuration
-
-Buat file `pytest.ini`:
-
+Example configuration:
 ```ini
 [pytest]
-
 testpaths = tests
-
 python_files = test_*.py
-
 python_functions = test_*
-
 addopts = -v
 ```
 
-File ini digunakan untuk mengatur konfigurasi dasar Pytest.
+### 7. Install Allure Commandline
+Allure requires two components:
+- `allure-pytest`: Python plugin to generate test results in Allure format.
+- `allure-commandline`: Tool to generate and display Allure reports.
 
-### 8. Create Git Ignore
-
-Buat file `.gitignore`:
-
-```gitignore
-# Virtual Environment
-env/
-venv/
-.venv/
-
-# Python Cache
-__pycache__/
-*.py[cod]
-
-# Pytest
-.pytest_cache/
-
-# Playwright
-test-results/
-playwright-report/
-playwright/.auth/
-
-# Allure
-allure-results/
-allure-report/
-
-# Environment Variables
-.env
-
-# IDE
-.vscode/
-.idea/
-
-# OS
-.DS_Store
-Thumbs.db
-
-node_modules/
-```
-
-### 9. Install Allure Commandline using NPM
-
-Allure membutuhkan dua komponen:
-
-- `allure-pytest`: Plugin Python untuk menghasilkan hasil pengujian dalam format Allure.
-- `allure-commandline`: Tool untuk menampilkan hasil pengujian menjadi report.
-
-Pastikan Node.js dan NPM sudah terinstal.
-
-Verifikasi:
-
+Make sure Node.js and NPM are installed.
+Verify the installation:
 ```bash
 node --version
 npm --version
 ```
 
-Install Allure Commandline sebagai development dependency:
-
+Install Allure Commandline:
 ```bash
 npm install --save-dev allure-commandline
 ```
 
-Verifikasi instalasi:
-
+Verify the installation:
 ```bash
 npx allure-commandline --version
 ```
 
-Jika versi Allure muncul, instalasi berhasil.
+### 8. Run Automated Tests
+Execute all test cases using Pytest:
+```bash
+pytest
+```
 
-### 10. Run Pytest with Allure
-
-Jalankan test dan simpan hasil pengujian ke folder `allure-results`:
-
+To generate test results in Allure format:
 ```bash
 pytest --alluredir=allure-results
 ```
 
-Folder `allure-results` akan dibuat otomatis ketika test dijalankan.
-
-Folder tersebut berisi data hasil pengujian yang akan digunakan untuk membuat Allure Report.
-
-### 11. Generate and Open Allure Report
-
-Gunakan perintah berikut:
-
+### 9. Generate and Open Allure Report
+Generate and open the Allure Report:
 ```bash
 npx allure-commandline serve allure-results
 ```
 
-Perintah tersebut akan:
-1. Membaca hasil pengujian dari `allure-results`.
-2. Menghasilkan Allure Report.
-3. Membuka report melalui browser secara otomatis.
-
-Report menampilkan informasi seperti:
+The report provides an overview of:
 - Total test cases.
 - Passed test cases.
 - Failed test cases.
 - Broken test cases.
 - Skipped test cases.
-- Detail hasil setiap test.
+- Detailed test execution results.
+
+---
+
+## 📷 Allure Report
+The following screenshot shows the test execution results generated using Allure Report.
+
+### 📊 Report Overview
+<img src="docs/img/Report%202026-11-29%20150409%201.png" width="900" alt="Allure Report Overview">
+
+### 🧪 Test Suite Details
+<img src="docs/img/Report%202026-11-29%20150409%202.png" width="900" alt="Allure Report Test Suite">
+
+---
+
+## 📝 Notes
+- This project is created for learning and QA Automation portfolio purposes.
+- All available API endpoints in the project have been automated.
+- Test scenarios include both positive and negative testing.
+- Allure Report is used to visualize and analyze test execution results.
+
+---
+
+## 👩‍💻 Author
+Tsania Warda
