@@ -182,10 +182,10 @@ The report provides an overview of:
 The following screenshot shows the test execution results generated using Allure Report.
 
 ### 📊 Report Overview
-<img src="docs/img/Report%202026-11-29%20150409%201.png" width="900" alt="Allure Report Overview">
+<img src="docs/img/Report 2026-12-01 151447 (1).png" width="900" alt="Allure Report Overview">
 
 ### 🧪 Test Suite Details
-<img src="docs/img/Report%202026-11-29%20150409%202.png" width="900" alt="Allure Report Test Suite">
+<img src="docs/img/Report 2026-12-01 151447 (2).png" width="900" alt="Allure Report Test Suite">
 
 ## 📝 Notes
 - This project is created for learning and QA Automation portfolio purposes.

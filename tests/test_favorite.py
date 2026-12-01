@@ -50,8 +50,8 @@ def test_get_all_favorites_success(favorite_api):
     assert "data" in body
 
 
-def test_get_favorite_by_valid_id(favorite_api):
-    valid_id = FAVORITE_DATA["valid_fav_id"]
+def test_get_favorite_by_valid_id(favorite_api, created_favorite):
+    valid_id = created_favorite
 
     response = favorite_api.get_by_id(valid_id)
     body = response.json()
@@ -77,8 +77,8 @@ def test_get_favorite_by_invalid_id(favorite_api):
     assert body["errors"][0]["detail"] == "The page you requested could not be found"
 
 
-def test_update_favorite_by_valid_id(favorite_api):
-    valid_id = FAVORITE_DATA["valid_fav_id"]
+def test_update_favorite_by_valid_id(favorite_api, created_favorite):
+    valid_id = created_favorite
     update_note = FAVORITE_DATA["update_note"]
 
     response = favorite_api.update(valid_id, data=update_note)
@@ -108,8 +108,8 @@ def test_update_favorite_by_invalid_id(favorite_api):
     assert body["errors"][0]["detail"] == "The page you requested could not be found"
 
 
-def test_delete_favorite_by_valid_id(favorite_api):
-    valid_id = FAVORITE_DATA["valid_fav_id"]
+def test_delete_favorite_by_valid_id(favorite_api, created_favorite):
+    valid_id = created_favorite
 
     response = favorite_api.delete(valid_id)
 

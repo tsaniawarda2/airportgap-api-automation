@@ -15,7 +15,6 @@ AUTH_DATA = {
 FAVORITE_DATA = {
     "valid_data": {"airport_id": "IND", "note": "My favorite airport"},
     "invalid_data": {"airport_id": "INVALID", "note": "My favorite airport"},
-    "valid_fav_id": "49804",
-    "invalid_fav_id": "99999",
+    "invalid_fav_id": "non-existent-id",
     "update_note": {"note": "Updated favorite airport note"},
 }
